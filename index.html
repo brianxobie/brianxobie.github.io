@@ -169,164 +169,15 @@
             <!-- LEFT SIDEBAR (276px on Desktop) -->
             <aside class="w-full lg:w-[276px] lg:shrink-0 lg:sticky lg:top-28 space-y-4">
                 <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5">
-                    <!-- Circular Profile Avatar with Inline Portrait + Persistent LocalStorage Upload -->
+                    <!-- Circular Profile Avatar with Direct Hosted Photo URL + Clean Fallback -->
                     <div class="relative group shrink-0">
                         <div class="w-24 h-24 sm:w-32 sm:h-32 lg:w-[260px] lg:h-[260px] rounded-full overflow-hidden border border-gh-border bg-gh-subtle shadow-2xl relative">
-                            <!-- User Uploaded Photo (Loaded immediately from localStorage if previously saved) -->
                             <img id="profile-avatar-img"
                                  src="https://i.ibb.co.com/5grR30FQ/IMG-2349.jpg"
                                  alt="I Putu Brian Obie Putra, S.Psi"
-                                 class="hidden w-full h-full object-cover object-top">
-
-                            <!-- Detailed Inline Custom Portrait (Indonesian man with round glasses, bright smile, blue & gold-white batik shirt, blurred green foliage background) -->
-                            <svg id="inline-portrait-svg" viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <!-- Blurred Lush Green Foliage Background -->
-                                    <radialGradient id="foliageBase" cx="35%" cy="28%" r="78%">
-                                        <stop offset="0%" stop-color="#2F6A29"/>
-                                        <stop offset="50%" stop-color="#19421B"/>
-                                        <stop offset="100%" stop-color="#0B210E"/>
-                                    </radialGradient>
-                                    <!-- Warm Natural Skin Shading -->
-                                    <linearGradient id="skinTone" x1="15%" y1="10%" x2="85%" y2="90%">
-                                        <stop offset="0%" stop-color="#E0A57E"/>
-                                        <stop offset="55%" stop-color="#C8875E"/>
-                                        <stop offset="100%" stop-color="#A56741"/>
-                                    </linearGradient>
-                                    <linearGradient id="neckShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#9A5C38"/>
-                                        <stop offset="45%" stop-color="#C4835A"/>
-                                        <stop offset="100%" stop-color="#B6764E"/>
-                                    </linearGradient>
-                                    <!-- Blue & Gold-White Indonesian Batik Shirt -->
-                                    <linearGradient id="batikShirt" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#1D70A2"/>
-                                        <stop offset="50%" stop-color="#124E78"/>
-                                        <stop offset="100%" stop-color="#0A3150"/>
-                                    </linearGradient>
-                                    <!-- Soft Lens Bokeh Blur -->
-                                    <filter id="bokehBlur" x="-25%" y="-25%" width="150%" height="150%">
-                                        <feGaussianBlur stdDeviation="11"/>
-                                    </filter>
-                                    <filter id="softShade" x="-15%" y="-15%" width="130%" height="130%">
-                                        <feGaussianBlur stdDeviation="3.5"/>
-                                    </filter>
-                                </defs>
-
-                                <!-- 1. Lush Blurred Foliage Backdrop -->
-                                <rect width="400" height="400" fill="url(#foliageBase)"/>
-                                <g filter="url(#bokehBlur)" opacity="0.82">
-                                    <circle cx="62" cy="70" r="68" fill="#468E39"/>
-                                    <circle cx="340" cy="84" r="78" fill="#235421"/>
-                                    <circle cx="48" cy="235" r="64" fill="#519B41"/>
-                                    <circle cx="352" cy="245" r="74" fill="#32702B"/>
-                                    <circle cx="295" cy="175" r="46" fill="#77B866" opacity="0.45"/>
-                                    <circle cx="95" cy="155" r="42" fill="#63A854" opacity="0.4"/>
-                                </g>
-
-                                <!-- 2. Neck & Collarbone -->
-                                <path d="M161 218 L239 218 L250 288 L150 288 Z" fill="url(#neckShadow)"/>
-
-                                <!-- 3. Blue Batik Shirt Shoulders & Torso -->
-                                <path d="M66 400 C74 312 115 276 162 266 L200 304 L238 266 C285 276 326 312 334 400 Z" fill="url(#batikShirt)"/>
-
-                                <!-- Batik Gold & Ivory Wing/Floral Motifs -->
-                                <g fill="none" stroke-linecap="round">
-                                    <!-- Left & Right Wing Feathers -->
-                                    <path d="M104 395 C106 348 128 314 156 294" stroke="#F8F9FA" stroke-width="4" opacity="0.88"/>
-                                    <path d="M122 395 C124 354 142 322 166 304" stroke="#E9C46A" stroke-width="3" opacity="0.9"/>
-                                    <path d="M296 395 C294 348 272 314 244 294" stroke="#F8F9FA" stroke-width="4" opacity="0.88"/>
-                                    <path d="M278 395 C276 354 258 322 234 304" stroke="#E9C46A" stroke-width="3" opacity="0.9"/>
-                                    <!-- Center Garuda / Floral Crest -->
-                                    <path d="M168 352 Q200 326 232 352 Q200 384 168 352 Z" fill="#F8F9FA" fill-opacity="0.22" stroke="#F8F9FA" stroke-width="2.2"/>
-                                    <path d="M150 382 Q200 358 250 382" stroke="#E9C46A" stroke-width="2.5"/>
-                                    <circle cx="200" cy="353" r="8" fill="#E9C46A" stroke="#124E78" stroke-width="2"/>
-                                    <!-- Button Placket -->
-                                    <line x1="200" y1="304" x2="200" y2="400" stroke="#0B2D48" stroke-width="2.5"/>
-                                    <circle cx="200" cy="322" r="3" fill="#E9ECEF"/>
-                                    <circle cx="200" cy="378" r="3" fill="#E9ECEF"/>
-                                </g>
-
-                                <!-- Batik Shirt Collars -->
-                                <polygon points="162,266 200,304 182,326 144,282" fill="#F1F5F9" stroke="#124E78" stroke-width="2"/>
-                                <polygon points="238,266 200,304 218,326 256,282" fill="#F1F5F9" stroke="#124E78" stroke-width="2"/>
-                                <path d="M160 278 L184 308 M240 278 L216 308" stroke="#D29922" stroke-width="2"/>
-
-                                <!-- 4. Ears -->
-                                <ellipse cx="136" cy="166" rx="11" ry="21" fill="#C4835A"/>
-                                <path d="M136 155 C132 162 132 172 137 177" stroke="#9A5C38" stroke-width="2" fill="none"/>
-                                <ellipse cx="264" cy="166" rx="11" ry="21" fill="#C4835A"/>
-                                <path d="M264 155 C268 162 268 172 263 177" stroke="#9A5C38" stroke-width="2" fill="none"/>
-
-                                <!-- 5. Face Contour -->
-                                <path d="M139 135 C139 84 261 84 261 135 C263 190 242 236 200 238 C158 236 137 190 139 135 Z" fill="url(#skinTone)"/>
-
-                                <!-- Warm Cheek Highlights & Smile Creases -->
-                                <ellipse cx="163" cy="178" rx="14" ry="8" fill="#E59872" opacity="0.45" filter="url(#softShade)"/>
-                                <ellipse cx="237" cy="178" rx="14" ry="8" fill="#E59872" opacity="0.45" filter="url(#softShade)"/>
-                                <path d="M164 182 Q158 194 166 204" stroke="#A56741" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65"/>
-                                <path d="M236 182 Q242 194 234 204" stroke="#A56741" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65"/>
-
-                                <!-- 6. Neat Styled Black Hair -->
-                                <path d="M137 144 C132 92 160 62 204 62 C246 62 270 90 263 144 C259 116 246 98 224 94 C192 88 158 100 137 144 Z" fill="#15171C"/>
-                                <path d="M175 68 C198 60 226 65 244 82" stroke="#2D3139" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
-
-                                <!-- 7. Expressive Eyebrows & Smiling Eyes -->
-                                <path d="M153 133 Q171 125 188 132" stroke="#1A1C22" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                                <path d="M212 132 Q229 125 247 133" stroke="#1A1C22" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-
-                                <!-- Happy Crescent Eyes -->
-                                <path d="M157 153 Q172 142 187 153" stroke="#1A1C22" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-                                <path d="M213 153 Q228 142 243 153" stroke="#1A1C22" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-                                <!-- Subtle Laugh Lines at Eye Corners -->
-                                <path d="M151 154 L146 151 M151 158 L146 159" stroke="#9A5C38" stroke-width="1.4" stroke-linecap="round"/>
-                                <path d="M249 154 L254 151 M249 158 L254 159" stroke="#9A5C38" stroke-width="1.4" stroke-linecap="round"/>
-
-                                <!-- 8. Nose -->
-                                <path d="M200 142 L194 173 Q200 179 208 173" stroke="#9A5C38" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-
-                                <!-- 9. Neat Mustache, Chin Beard & Wide Radiant Smile -->
-                                <!-- Mustache -->
-                                <path d="M172 186 Q200 177 228 186 Q216 192 200 189 Q184 192 172 186 Z" fill="#1E2128"/>
-                                <!-- Jawline & Chin Beard -->
-                                <path d="M148 188 C158 226 178 238 200 238 C222 238 242 226 252 188 C242 214 222 227 200 227 C178 227 158 214 148 188 Z" fill="#1E2128" opacity="0.72"/>
-                                <!-- Open Bright Smile -->
-                                <path d="M172 192 Q200 225 228 192 Q200 197 172 192 Z" fill="#7F2D2D"/>
-                                <path d="M175 193 Q200 198 225 193 Q220 205 200 206 Q180 205 175 193 Z" fill="#FFFFFF"/>
-                                <!-- Lower Lip -->
-                                <path d="M182 213 Q200 220 218 213" stroke="#B67252" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-
-                                <!-- 10. Signature Thin-Rimmed Round Glasses -->
-                                <g>
-                                    <!-- Left & Right Lenses with Soft Sky Reflection -->
-                                    <circle cx="172" cy="153" r="22.5" fill="#BAE6FD" fill-opacity="0.16" stroke="#1F242D" stroke-width="2.6"/>
-                                    <circle cx="228" cy="153" r="22.5" fill="#BAE6FD" fill-opacity="0.16" stroke="#1F242D" stroke-width="2.6"/>
-                                    <!-- Subtle Glass Glint -->
-                                    <path d="M158 143 Q164 137 172 138" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55"/>
-                                    <path d="M214 143 Q220 137 228 138" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55"/>
-                                    <!-- Bridge & Temples -->
-                                    <path d="M194.5 151 Q200 147 205.5 151" stroke="#1F242D" stroke-width="2.6" fill="none"/>
-                                    <line x1="138" y1="150" x2="149.5" y2="152" stroke="#1F242D" stroke-width="2.4"/>
-                                    <line x1="250.5" y1="152" x2="262" y2="150" stroke="#1F242D" stroke-width="2.4"/>
-                                </g>
-                            </svg>
-
-                            <!-- Hover / Tap Overlay to Upload Real Photo (Persists in localStorage) -->
-                            <label for="avatar-file-input"
-                                   class="absolute inset-0 bg-gh-inset/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 cursor-pointer text-xs font-mono text-gh-text text-center px-3">
-                                <i data-lucide="camera" class="w-5 h-5 text-gh-emerald"></i>
-                                <span>Pasang Foto Asli</span>
-                                <span class="text-[10px] text-gh-muted">Tersimpan otomatis di browser</span>
-                            </label>
-                            <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/161B22/3FB950?text=Brian+Obie';"
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]">
                         </div>
-
-                        <!-- Subtle Corner Upload Badge for Mobile/Quick Access -->
-                        <label for="avatar-file-input"
-                               title="Ganti dengan Foto Asli"
-                               class="absolute bottom-1 right-1 lg:bottom-3 lg:right-3 w-8 h-8 rounded-full bg-gh-subtle hover:bg-gh-borderMuted border border-gh-border text-gh-text flex items-center justify-center shadow-lg cursor-pointer transition-colors">
-                            <i data-lucide="camera" class="w-3.5 h-3.5 text-gh-emerald"></i>
-                        </label>
                     </div>
 
                     <!-- Full Name & Username Handle -->
@@ -352,12 +203,9 @@
                     <!-- Green Status Pill Badge -->
                     <div class="pt-0.5 flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gh-emerald/10 border border-gh-emerald/40 text-xs font-medium text-gh-emerald">
-                            <span class="w-2 h-2 rounded-full bg-gh-emerald"></span>
+                            <span class="w-2 h-2 rounded-full bg-gh-emerald animate-pulse"></span>
                             Available for Projects &amp; Bookings
                         </span>
-                        <button type="button" id="reset-avatar-btn" class="hidden text-[11px] font-mono text-gh-muted hover:text-gh-text underline">
-                            Reset Avatar
-                        </button>
                     </div>
                 </div>
 
@@ -665,8 +513,6 @@
     </div>
 
     <script>
-        const AVATAR_STORAGE_KEY = 'brianobie_custom_avatar_dataurl_v1';
-
         // 5 Pinned Portfolio Archives with Custom Dark Studio Vector Thumbnails & Exact Google Drive Links
         const archivesData = [
             {
@@ -903,85 +749,6 @@
             }, 3000);
         }
 
-        // Load & Persist Avatar Image via localStorage
-        function initAvatarPersistence() {
-            const avatarInput = document.getElementById('avatar-file-input');
-            const avatarImg = document.getElementById('profile-avatar-img');
-            const inlineSvg = document.getElementById('inline-portrait-svg');
-            const resetBtn = document.getElementById('reset-avatar-btn');
-
-            function applySavedAvatar(dataUrl) {
-                if (dataUrl) {
-                    avatarImg.src = dataUrl;
-                    avatarImg.classList.remove('hidden');
-                    inlineSvg.classList.add('hidden');
-                    resetBtn.classList.remove('hidden');
-                } else {
-                    avatarImg.src = '';
-                    avatarImg.classList.add('hidden');
-                    inlineSvg.classList.remove('hidden');
-                    resetBtn.classList.add('hidden');
-                }
-            }
-
-            try {
-                const saved = localStorage.getItem(AVATAR_STORAGE_KEY);
-                if (saved) applySavedAvatar(saved);
-            } catch (err) {
-                // Fallback gracefully if storage is restricted
-            }
-
-            avatarInput.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const rawDataUrl = ev.target.result;
-                    // Compress image slightly to ensure smooth localStorage persistence
-                    const tempImg = new Image();
-                    tempImg.onload = () => {
-                        const maxDim = 600;
-                        let w = tempImg.width;
-                        let h = tempImg.height;
-                        if (w > maxDim || h > maxDim) {
-                            if (w > h) {
-                                h = Math.round((h * maxDim) / w);
-                                w = maxDim;
-                            } else {
-                                w = Math.round((w * maxDim) / h);
-                                h = maxDim;
-                            }
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(tempImg, 0, 0, w, h);
-                        const optimizedUrl = canvas.toDataURL('image/jpeg', 0.88);
-
-                        applySavedAvatar(optimizedUrl);
-                        try {
-                            localStorage.setItem(AVATAR_STORAGE_KEY, optimizedUrl);
-                            showToast('Foto profil tersimpan permanen di browser!');
-                        } catch (storageErr) {
-                            showToast('Foto profil berhasil dipasang.');
-                        }
-                    };
-                    tempImg.src = rawDataUrl;
-                };
-                reader.readAsDataURL(file);
-            });
-
-            resetBtn.addEventListener('click', () => {
-                try {
-                    localStorage.removeItem(AVATAR_STORAGE_KEY);
-                } catch (err) {}
-                applySavedAvatar(null);
-                showToast('Kembali ke avatar ilustrasi default.');
-            });
-        }
-
         // Render 5-Column Pinned Portfolio Archive Cards
         function renderArchives(filter = 'all') {
             const grid = document.getElementById('archives-grid');
@@ -1167,7 +934,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            initAvatarPersistence();
             renderArchives('all');
             renderHeatmap('2026');
 
