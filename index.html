@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>brianobie / portfolio — I Putu Brian Obie Putra, S.Psi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        gh: {
+                            canvas: '#0D1117',
+                            subtle: '#161B22',
+                            inset: '#010409',
+                            border: '#30363D',
+                            borderMuted: '#21262D',
+                            text: '#E6EDF3',
+                            muted: '#8B949E',
+                            emerald: '#3FB950',
+                            neon: '#39D353',
+                            blue: '#58A6FF',
+                            cyan: '#39C5CF',
+                            amber: '#D29922',
+                            purple: '#BC8CFF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0D1117;
+            color: #E6EDF3;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Dot Grid in README Card */
+        .readme-grid {
+            background-image: radial-gradient(rgba(48, 54, 61, 0.38) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        /* Custom Dark Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363D;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #484F58;
+        }
+
+        /* Smooth Thumbnail Hover Zoom */
+        .thumb-visual {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .archive-card:hover .thumb-visual {
+            transform: scale(1.045);
+        }
+
+        /* Waveform Bar Animation on Hover */
+        @keyframes waveBarPulse {
+            0%, 100% { transform: scaleY(0.45); }
+            50% { transform: scaleY(1); }
+        }
+        .archive-card:hover .wave-bar {
+            animation: waveBarPulse 0.85s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .archive-card:hover .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+        .archive-card:hover .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+        .archive-card:hover .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+        .archive-card:hover .wave-bar:nth-child(5) { animation-delay: 0.48s; }
+    </style>
+</head>
+<body class="bg-gh-canvas text-gh-text font-sans selection:bg-gh-emerald/30 selection:text-gh-neon">
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. Top GitHub-Style Header Bar -->
+    <header class="sticky top-0 z-40 bg-gh-inset/95 backdrop-blur-md border-b border-gh-border">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Row: Repository Title & Right Action Buttons -->
+            <div class="h-14 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <a href="#overview" class="w-7 h-7 rounded-full bg-gh-subtle border border-gh-border flex items-center justify-center text-gh-muted hover:text-gh-text hover:border-gh-emerald transition-colors shrink-0" title="brianobie / portfolio">
+                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <div class="flex items-center gap-1.5 font-sans text-sm sm:text-[15px] truncate">
+                        <a href="#overview" class="text-gh-blue hover:underline font-normal">brianobie</a>
+                        <span class="text-gh-muted">/</span>
+                        <a href="#overview" class="text-gh-text font-bold hover:underline truncate">portfolio</a>
+                    </div>
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gh-emerald/15 border border-gh-emerald/40 text-gh-emerald shrink-0" title="Public Creative Repository">
+                        <i data-lucide="git-fork" class="w-3 h-3"></i>
+                    </span>
+                </div>
+
+                <!-- Right Action Buttons: Book Project & Socials -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="header-book-btn"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gh-subtle hover:bg-gh-borderMuted border border-gh-border text-xs font-medium text-gh-text transition-colors">
+                        <span>Book Project</span>
+                    </button>
+                    <a href="#socials-section"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gh-subtle hover:bg-gh-borderMuted border border-gh-border text-xs font-medium text-gh-text transition-colors">
+                        <span>Socials</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Second Row: Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto -mb-px text-xs sm:text-[13px]" aria-label="Portfolio Navigation">
+                <button type="button" data-nav-filter="all" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-[#F78166] text-gh-text font-medium whitespace-nowrap transition-colors">
+                    <i data-lucide="book-open" class="w-4 h-4 text-gh-muted"></i>
+                    <span>Overview</span>
+                </button>
+                <button type="button" data-nav-filter="voice-over" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>Voice Over</span>
+                </button>
+                <button type="button" data-nav-filter="actor" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>Acting</span>
+                </button>
+                <button type="button" data-nav-filter="model" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>Modeling</span>
+                </button>
+                <button type="button" data-nav-filter="mc-moderator" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>MC &amp; Moderating</span>
+                </button>
+                <button type="button" data-nav-filter="content-creation" class="nav-tab-btn inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>Content Creation</span>
+                </button>
+                <button type="button" id="nav-contact-btn" class="inline-flex items-center gap-2 px-3 py-2.5 border-b-2 border-transparent hover:border-gh-border text-gh-muted hover:text-gh-text whitespace-nowrap transition-colors">
+                    <span>Contact</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Main Two-Column GitHub Profile Layout -->
+    <main id="overview" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8">
+        <div class="flex flex-col lg:flex-row gap-7 items-start">
+
+            <!-- LEFT SIDEBAR (276px on Desktop) -->
+            <aside class="w-full lg:w-[276px] lg:shrink-0 lg:sticky lg:top-28 space-y-4">
+                <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5">
+                    <!-- Circular Profile Avatar with Inline Portrait + Persistent LocalStorage Upload -->
+                    <div class="relative group shrink-0">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 lg:w-[260px] lg:h-[260px] rounded-full overflow-hidden border border-gh-border bg-gh-subtle shadow-2xl relative">
+                            <!-- User Uploaded Photo (Loaded immediately from localStorage if previously saved) -->
+                            <img id="profile-avatar-img"
+                                 src="https://i.ibb.co.com/5grR30FQ/IMG-2349.jpg"
+                                 alt="I Putu Brian Obie Putra, S.Psi"
+                                 class="hidden w-full h-full object-cover object-top">
+
+                            <!-- Detailed Inline Custom Portrait (Indonesian man with round glasses, bright smile, blue & gold-white batik shirt, blurred green foliage background) -->
+                            <svg id="inline-portrait-svg" viewBox="0 0 400 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Blurred Lush Green Foliage Background -->
+                                    <radialGradient id="foliageBase" cx="35%" cy="28%" r="78%">
+                                        <stop offset="0%" stop-color="#2F6A29"/>
+                                        <stop offset="50%" stop-color="#19421B"/>
+                                        <stop offset="100%" stop-color="#0B210E"/>
+                                    </radialGradient>
+                                    <!-- Warm Natural Skin Shading -->
+                                    <linearGradient id="skinTone" x1="15%" y1="10%" x2="85%" y2="90%">
+                                        <stop offset="0%" stop-color="#E0A57E"/>
+                                        <stop offset="55%" stop-color="#C8875E"/>
+                                        <stop offset="100%" stop-color="#A56741"/>
+                                    </linearGradient>
+                                    <linearGradient id="neckShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#9A5C38"/>
+                                        <stop offset="45%" stop-color="#C4835A"/>
+                                        <stop offset="100%" stop-color="#B6764E"/>
+                                    </linearGradient>
+                                    <!-- Blue & Gold-White Indonesian Batik Shirt -->
+                                    <linearGradient id="batikShirt" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#1D70A2"/>
+                                        <stop offset="50%" stop-color="#124E78"/>
+                                        <stop offset="100%" stop-color="#0A3150"/>
+                                    </linearGradient>
+                                    <!-- Soft Lens Bokeh Blur -->
+                                    <filter id="bokehBlur" x="-25%" y="-25%" width="150%" height="150%">
+                                        <feGaussianBlur stdDeviation="11"/>
+                                    </filter>
+                                    <filter id="softShade" x="-15%" y="-15%" width="130%" height="130%">
+                                        <feGaussianBlur stdDeviation="3.5"/>
+                                    </filter>
+                                </defs>
+
+                                <!-- 1. Lush Blurred Foliage Backdrop -->
+                                <rect width="400" height="400" fill="url(#foliageBase)"/>
+                                <g filter="url(#bokehBlur)" opacity="0.82">
+                                    <circle cx="62" cy="70" r="68" fill="#468E39"/>
+                                    <circle cx="340" cy="84" r="78" fill="#235421"/>
+                                    <circle cx="48" cy="235" r="64" fill="#519B41"/>
+                                    <circle cx="352" cy="245" r="74" fill="#32702B"/>
+                                    <circle cx="295" cy="175" r="46" fill="#77B866" opacity="0.45"/>
+                                    <circle cx="95" cy="155" r="42" fill="#63A854" opacity="0.4"/>
+                                </g>
+
+                                <!-- 2. Neck & Collarbone -->
+                                <path d="M161 218 L239 218 L250 288 L150 288 Z" fill="url(#neckShadow)"/>
+
+                                <!-- 3. Blue Batik Shirt Shoulders & Torso -->
+                                <path d="M66 400 C74 312 115 276 162 266 L200 304 L238 266 C285 276 326 312 334 400 Z" fill="url(#batikShirt)"/>
+
+                                <!-- Batik Gold & Ivory Wing/Floral Motifs -->
+                                <g fill="none" stroke-linecap="round">
+                                    <!-- Left & Right Wing Feathers -->
+                                    <path d="M104 395 C106 348 128 314 156 294" stroke="#F8F9FA" stroke-width="4" opacity="0.88"/>
+                                    <path d="M122 395 C124 354 142 322 166 304" stroke="#E9C46A" stroke-width="3" opacity="0.9"/>
+                                    <path d="M296 395 C294 348 272 314 244 294" stroke="#F8F9FA" stroke-width="4" opacity="0.88"/>
+                                    <path d="M278 395 C276 354 258 322 234 304" stroke="#E9C46A" stroke-width="3" opacity="0.9"/>
+                                    <!-- Center Garuda / Floral Crest -->
+                                    <path d="M168 352 Q200 326 232 352 Q200 384 168 352 Z" fill="#F8F9FA" fill-opacity="0.22" stroke="#F8F9FA" stroke-width="2.2"/>
+                                    <path d="M150 382 Q200 358 250 382" stroke="#E9C46A" stroke-width="2.5"/>
+                                    <circle cx="200" cy="353" r="8" fill="#E9C46A" stroke="#124E78" stroke-width="2"/>
+                                    <!-- Button Placket -->
+                                    <line x1="200" y1="304" x2="200" y2="400" stroke="#0B2D48" stroke-width="2.5"/>
+                                    <circle cx="200" cy="322" r="3" fill="#E9ECEF"/>
+                                    <circle cx="200" cy="378" r="3" fill="#E9ECEF"/>
+                                </g>
+
+                                <!-- Batik Shirt Collars -->
+                                <polygon points="162,266 200,304 182,326 144,282" fill="#F1F5F9" stroke="#124E78" stroke-width="2"/>
+                                <polygon points="238,266 200,304 218,326 256,282" fill="#F1F5F9" stroke="#124E78" stroke-width="2"/>
+                                <path d="M160 278 L184 308 M240 278 L216 308" stroke="#D29922" stroke-width="2"/>
+
+                                <!-- 4. Ears -->
+                                <ellipse cx="136" cy="166" rx="11" ry="21" fill="#C4835A"/>
+                                <path d="M136 155 C132 162 132 172 137 177" stroke="#9A5C38" stroke-width="2" fill="none"/>
+                                <ellipse cx="264" cy="166" rx="11" ry="21" fill="#C4835A"/>
+                                <path d="M264 155 C268 162 268 172 263 177" stroke="#9A5C38" stroke-width="2" fill="none"/>
+
+                                <!-- 5. Face Contour -->
+                                <path d="M139 135 C139 84 261 84 261 135 C263 190 242 236 200 238 C158 236 137 190 139 135 Z" fill="url(#skinTone)"/>
+
+                                <!-- Warm Cheek Highlights & Smile Creases -->
+                                <ellipse cx="163" cy="178" rx="14" ry="8" fill="#E59872" opacity="0.45" filter="url(#softShade)"/>
+                                <ellipse cx="237" cy="178" rx="14" ry="8" fill="#E59872" opacity="0.45" filter="url(#softShade)"/>
+                                <path d="M164 182 Q158 194 166 204" stroke="#A56741" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65"/>
+                                <path d="M236 182 Q242 194 234 204" stroke="#A56741" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+                                <!-- 6. Neat Styled Black Hair -->
+                                <path d="M137 144 C132 92 160 62 204 62 C246 62 270 90 263 144 C259 116 246 98 224 94 C192 88 158 100 137 144 Z" fill="#15171C"/>
+                                <path d="M175 68 C198 60 226 65 244 82" stroke="#2D3139" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+                                <!-- 7. Expressive Eyebrows & Smiling Eyes -->
+                                <path d="M153 133 Q171 125 188 132" stroke="#1A1C22" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                                <path d="M212 132 Q229 125 247 133" stroke="#1A1C22" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+                                <!-- Happy Crescent Eyes -->
+                                <path d="M157 153 Q172 142 187 153" stroke="#1A1C22" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                                <path d="M213 153 Q228 142 243 153" stroke="#1A1C22" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                                <!-- Subtle Laugh Lines at Eye Corners -->
+                                <path d="M151 154 L146 151 M151 158 L146 159" stroke="#9A5C38" stroke-width="1.4" stroke-linecap="round"/>
+                                <path d="M249 154 L254 151 M249 158 L254 159" stroke="#9A5C38" stroke-width="1.4" stroke-linecap="round"/>
+
+                                <!-- 8. Nose -->
+                                <path d="M200 142 L194 173 Q200 179 208 173" stroke="#9A5C38" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+                                <!-- 9. Neat Mustache, Chin Beard & Wide Radiant Smile -->
+                                <!-- Mustache -->
+                                <path d="M172 186 Q200 177 228 186 Q216 192 200 189 Q184 192 172 186 Z" fill="#1E2128"/>
+                                <!-- Jawline & Chin Beard -->
+                                <path d="M148 188 C158 226 178 238 200 238 C222 238 242 226 252 188 C242 214 222 227 200 227 C178 227 158 214 148 188 Z" fill="#1E2128" opacity="0.72"/>
+                                <!-- Open Bright Smile -->
+                                <path d="M172 192 Q200 225 228 192 Q200 197 172 192 Z" fill="#7F2D2D"/>
+                                <path d="M175 193 Q200 198 225 193 Q220 205 200 206 Q180 205 175 193 Z" fill="#FFFFFF"/>
+                                <!-- Lower Lip -->
+                                <path d="M182 213 Q200 220 218 213" stroke="#B67252" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                                <!-- 10. Signature Thin-Rimmed Round Glasses -->
+                                <g>
+                                    <!-- Left & Right Lenses with Soft Sky Reflection -->
+                                    <circle cx="172" cy="153" r="22.5" fill="#BAE6FD" fill-opacity="0.16" stroke="#1F242D" stroke-width="2.6"/>
+                                    <circle cx="228" cy="153" r="22.5" fill="#BAE6FD" fill-opacity="0.16" stroke="#1F242D" stroke-width="2.6"/>
+                                    <!-- Subtle Glass Glint -->
+                                    <path d="M158 143 Q164 137 172 138" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55"/>
+                                    <path d="M214 143 Q220 137 228 138" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.55"/>
+                                    <!-- Bridge & Temples -->
+                                    <path d="M194.5 151 Q200 147 205.5 151" stroke="#1F242D" stroke-width="2.6" fill="none"/>
+                                    <line x1="138" y1="150" x2="149.5" y2="152" stroke="#1F242D" stroke-width="2.4"/>
+                                    <line x1="250.5" y1="152" x2="262" y2="150" stroke="#1F242D" stroke-width="2.4"/>
+                                </g>
+                            </svg>
+
+                            <!-- Hover / Tap Overlay to Upload Real Photo (Persists in localStorage) -->
+                            <label for="avatar-file-input"
+                                   class="absolute inset-0 bg-gh-inset/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 cursor-pointer text-xs font-mono text-gh-text text-center px-3">
+                                <i data-lucide="camera" class="w-5 h-5 text-gh-emerald"></i>
+                                <span>Pasang Foto Asli</span>
+                                <span class="text-[10px] text-gh-muted">Tersimpan otomatis di browser</span>
+                            </label>
+                            <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
+                        </div>
+
+                        <!-- Subtle Corner Upload Badge for Mobile/Quick Access -->
+                        <label for="avatar-file-input"
+                               title="Ganti dengan Foto Asli"
+                               class="absolute bottom-1 right-1 lg:bottom-3 lg:right-3 w-8 h-8 rounded-full bg-gh-subtle hover:bg-gh-borderMuted border border-gh-border text-gh-text flex items-center justify-center shadow-lg cursor-pointer transition-colors">
+                            <i data-lucide="camera" class="w-3.5 h-3.5 text-gh-emerald"></i>
+                        </label>
+                    </div>
+
+                    <!-- Full Name & Username Handle -->
+                    <div class="space-y-0.5 min-w-0">
+                        <h1 class="text-xl sm:text-[22px] font-bold tracking-tight text-gh-text leading-snug">
+                            I Putu Brian Obie Putra, S.Psi
+                        </h1>
+                        <p class="font-sans text-base text-gh-muted font-light">
+                            @brianobie
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Multi-Role Subtitle & Bio -->
+                <div class="space-y-3">
+                    <p class="text-xs sm:text-[13px] text-gh-text/90 leading-relaxed">
+                        Voice Actor • Actor • Model • Trainer / MC • Content Creator
+                    </p>
+                    <p class="text-xs sm:text-[13px] text-gh-text/85 leading-relaxed">
+                        Talenta kreatif berbasis Bali &amp; Sarjana Psikologi (S.Psi). Menyatukan pemahaman perilaku manusia dengan seni pertunjukan, suara, dan media.
+                    </p>
+
+                    <!-- Green Status Pill Badge -->
+                    <div class="pt-0.5 flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gh-emerald/10 border border-gh-emerald/40 text-xs font-medium text-gh-emerald">
+                            <span class="w-2 h-2 rounded-full bg-gh-emerald"></span>
+                            Available for Projects &amp; Bookings
+                        </span>
+                        <button type="button" id="reset-avatar-btn" class="hidden text-[11px] font-mono text-gh-muted hover:text-gh-text underline">
+                            Reset Avatar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Details List with Icons -->
+                <ul class="space-y-2 pt-3 border-t border-gh-borderMuted text-xs sm:text-[13px] text-gh-text/90">
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gh-muted shrink-0"></i>
+                        <span>Denpasar, Bali, Indonesia</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="mail" class="w-4 h-4 text-gh-muted shrink-0"></i>
+                        <a href="mailto:brianxobie@gmail.com" class="hover:text-gh-blue hover:underline truncate">
+                            brianxobie@gmail.com
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="link" class="w-4 h-4 text-gh-muted shrink-0"></i>
+                        <a href="https://drive.google.com/drive/folders/1eJtjaw7zUbu_ocjnYMXFlKA9mdA6fZUP"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="hover:text-gh-blue hover:underline truncate">
+                            drive.google.com/drive/folders/1eJtjaw7zUbu...
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-gh-muted shrink-0"></i>
+                        <span>Universitas Udayana (S.Psi)</span>
+                    </li>
+                </ul>
+
+                <!-- Social Icons Row & Followers/Following Stats -->
+                <div id="socials-section" class="pt-3 border-t border-gh-borderMuted space-y-3">
+                    <div class="flex items-center gap-3.5 text-gh-muted">
+                        <a href="https://drive.google.com/drive/folders/1eJtjaw7zUbu_ocjnYMXFlKA9mdA6fZUP" target="_blank" rel="noopener noreferrer" title="Google Drive Portfolio" class="hover:text-gh-text transition-colors">
+                            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" onclick="openInquiryModal()" title="Direct Inquiry / Twitter-X" class="hover:text-gh-text transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="openInquiryModal()" title="LinkedIn Profile" class="hover:text-gh-blue transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="openInquiryModal()" title="Instagram Reels & Portfolio" class="hover:text-gh-text transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" id="copy-email-sidebar" title="Salin brianxobie@gmail.com" class="hover:text-gh-emerald transition-colors">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-gh-muted">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-gh-muted shrink-0"></i>
+                        <span><strong class="text-gh-text font-semibold">1.2k</strong> followers • <strong class="text-gh-text font-semibold">840</strong> following</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT MAIN AREA -->
+            <div class="flex-1 min-w-0 space-y-6">
+
+                <!-- 1. README.md Card -->
+                <section class="rounded-lg border border-gh-border bg-gh-subtle overflow-hidden">
+                    <div class="px-4 py-2.5 border-b border-gh-borderMuted flex items-center justify-between bg-gh-canvas/50">
+                        <div class="flex items-center gap-2 font-mono text-xs text-gh-muted">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-gh-muted"></i>
+                            <span class="text-gh-text font-medium">README.md</span>
+                        </div>
+                        <button type="button" onclick="openInquiryModal()" class="text-gh-muted hover:text-gh-text transition-colors" title="Ajukan Kolaborasi">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 sm:p-6 readme-grid space-y-3.5">
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gh-text">
+                            👋 Halo, I'm Brian Obie Putra
+                        </h2>
+
+                        <p class="text-xs sm:text-[13.5px] text-gh-text/85 leading-relaxed max-w-3xl">
+                            Dubber / Voice Actor, Actor, Model, MC, Moderator &amp; Content Creator based in Denpasar, Bali. Exploring human connection through voice, camera, and stage.
+                        </p>
+
+                        <!-- 3 Pill Badges -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gh-canvas border border-gh-border text-xs text-gh-text/90">
+                                <i data-lucide="layers" class="w-3.5 h-3.5 text-gh-muted"></i>
+                                <span>5 Specialized Disciplines</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gh-canvas border border-gh-border text-xs text-gh-text/90">
+                                <i data-lucide="zap" class="w-3.5 h-3.5 text-gh-amber"></i>
+                                <span>Voice Demos Available</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gh-canvas border border-gh-border text-xs text-gh-text/90">
+                                <i data-lucide="briefcase" class="w-3.5 h-3.5 text-gh-amber"></i>
+                                <span>Commercial &amp; Editorial</span>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Pinned Portfolio Archives (5-Column Responsive Grid) -->
+                <section id="archives" class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="pin" class="w-4 h-4 text-gh-muted"></i>
+                            <h2 class="text-sm sm:text-[15px] font-semibold text-gh-text">
+                                Pinned Portfolio Archives
+                            </h2>
+                        </div>
+                        <button type="button" id="reset-filter-btn" class="hidden font-mono text-xs text-gh-blue hover:underline">
+                            Tampilkan Semua (5)
+                        </button>
+                    </div>
+
+                    <!-- 5-Column Grid on XL Screens (1 col mobile, 2 cols sm, 3 cols lg, 5 cols xl) -->
+                    <div id="archives-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </section>
+
+                <!-- 3. Creative Contribution & Activity Grid -->
+                <section id="activity" class="space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="git-pull-request" class="w-4 h-4 text-gh-muted"></i>
+                        <h2 class="text-sm sm:text-[15px] font-semibold text-gh-text">
+                            Creative Contribution &amp; Activity Grid
+                        </h2>
+                    </div>
+
+                    <div class="rounded-lg border border-gh-border bg-gh-subtle p-4 sm:p-5 space-y-3.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-semibold text-gh-text">
+                                    Annual Creative Contributions
+                                </h3>
+                                <p class="text-xs text-gh-muted mt-0.5">
+                                    <span id="contrib-count" class="text-gh-text font-medium">1,842</span> contributions in the last year • Consistent creative output &amp; project deliveries
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 font-mono text-[11px]">
+                                <button type="button" data-year="2026" class="year-btn px-2 py-0.5 rounded bg-[#1F6FEB] text-white font-medium">2026</button>
+                                <button type="button" data-year="2025" class="year-btn px-2 py-0.5 rounded bg-gh-canvas text-gh-muted hover:text-gh-text border border-gh-border">2025</button>
+                            </div>
+                        </div>
+
+                        <!-- 52-Week x 7-Day Heatmap -->
+                        <div class="overflow-x-auto pb-1">
+                            <div class="min-w-[720px] space-y-1.5">
+                                <!-- Month Labels -->
+                                <div class="grid grid-cols-12 text-[11px] font-sans text-gh-muted pl-8">
+                                    <span>Jan</span>
+                                    <span>Feb</span>
+                                    <span>Mar</span>
+                                    <span>Apr</span>
+                                    <span>May</span>
+                                    <span>Jun</span>
+                                    <span>Jul</span>
+                                    <span>Aug</span>
+                                    <span>Sep</span>
+                                    <span>Oct</span>
+                                    <span>Nov</span>
+                                    <span>Dec</span>
+                                </div>
+
+                                <div class="flex items-start gap-2">
+                                    <!-- Day Labels -->
+                                    <div class="grid grid-rows-7 gap-1 text-[10px] font-sans text-gh-muted pt-0.5 w-6">
+                                        <span class="h-2.5 leading-none"></span>
+                                        <span class="h-2.5 leading-none">Mon</span>
+                                        <span class="h-2.5 leading-none"></span>
+                                        <span class="h-2.5 leading-none">Wed</span>
+                                        <span class="h-2.5 leading-none"></span>
+                                        <span class="h-2.5 leading-none">Fri</span>
+                                        <span class="h-2.5 leading-none"></span>
+                                    </div>
+
+                                    <!-- 52 x 7 Heatmap Grid -->
+                                    <div id="heatmap-cells" class="grid grid-flow-col grid-rows-7 gap-1 flex-1"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hover Tooltip & Legend -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gh-borderMuted text-[11px] font-mono text-gh-muted">
+                            <span id="heatmap-tooltip">Arahkan kursor ke kotak aktivitas untuk melihat riwayat produksi.</span>
+                            <div class="flex items-center gap-1">
+                                <span>Less</span>
+                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#161B22] border border-gh-border"></span>
+                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#0E4429]"></span>
+                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#006D32]"></span>
+                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#26A641]"></span>
+                                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#39D353]"></span>
+                                <span>More</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Bottom CTA Box: Mulai Proyek / Book Collaboration -->
+                <section id="collaborate" class="rounded-lg border border-gh-border bg-gh-subtle p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h2 class="text-sm sm:text-[15px] font-semibold text-gh-text flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-gh-muted shrink-0"></i>
+                            <span>Mulai Proyek / Book Collaboration</span>
+                        </h2>
+                        <p class="text-xs text-gh-muted">
+                            Tertarik berkolaborasi? Hubungi via Email, WhatsApp, atau langsung ajukan inquiry.
+                        </p>
+                    </div>
+
+                    <button type="button" id="open-quote-cta-btn"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-gh-canvas hover:bg-gh-borderMuted border border-gh-border text-xs font-medium text-gh-text transition-colors shrink-0">
+                        <span>Kirim Pesan / Request Quote</span>
+                    </button>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- GitHub Issue-Style Project Inquiry Modal -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+        <div class="bg-gh-subtle border border-gh-border rounded-lg max-w-xl w-full overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="px-4 py-3 bg-gh-canvas border-b border-gh-border flex items-center justify-between">
+                <div class="flex items-center gap-2 font-mono text-xs">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gh-emerald/15 border border-gh-emerald/40 text-gh-emerald">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gh-emerald"></span>
+                        New Issue
+                    </span>
+                    <span class="text-gh-muted">brianobie / portfolio — Collaboration Inquiry</span>
+                </div>
+                <button type="button" id="close-inquiry-modal-btn" class="text-gh-muted hover:text-gh-text p-1 rounded">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="inquiry-form" class="p-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="inq-category" class="block font-mono text-[11px] text-gh-muted mb-1.5">
+                            Kategori Talenta *
+                        </label>
+                        <select id="inq-category"
+                                class="w-full px-3 py-2 rounded-md bg-gh-canvas border border-gh-border text-xs sm:text-sm text-gh-text focus:outline-none focus:border-gh-blue transition-colors">
+                            <option value="Dubber (voice actor) & Voice Over">Dubber (voice actor) &amp; Voice Over</option>
+                            <option value="Actor">Actor</option>
+                            <option value="Model">Model</option>
+                            <option value="Trainer, MC, Moderator">Trainer, MC, Moderator</option>
+                            <option value="Content creation">Content creation</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="inq-client" class="block font-mono text-[11px] text-gh-muted mb-1.5">
+                            Nama Client / Brand *
+                        </label>
+                        <input type="text" id="inq-client" required placeholder="Contoh: Studio Bali / Brand X"
+                               class="w-full px-3 py-2 rounded-md bg-gh-canvas border border-gh-border text-xs sm:text-sm text-gh-text placeholder:text-gh-muted/50 focus:outline-none focus:border-gh-blue transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="inq-date" class="block font-mono text-[11px] text-gh-muted mb-1.5">
+                            Tanggal Proyek
+                        </label>
+                        <input type="date" id="inq-date"
+                               class="w-full px-3 py-2 rounded-md bg-gh-canvas border border-gh-border text-xs sm:text-sm text-gh-text focus:outline-none focus:border-gh-blue transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="inq-contact" class="block font-mono text-[11px] text-gh-muted mb-1.5">
+                            Email / WhatsApp Anda *
+                        </label>
+                        <input type="text" id="inq-contact" required placeholder="nama@brand.com / 0812..."
+                               class="w-full px-3 py-2 rounded-md bg-gh-canvas border border-gh-border text-xs sm:text-sm text-gh-text placeholder:text-gh-muted/50 focus:outline-none focus:border-gh-blue transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="inq-brief" class="block font-mono text-[11px] text-gh-muted mb-1.5">
+                        Brief Proyek &amp; Kebutuhan Produksi *
+                    </label>
+                    <textarea id="inq-brief" rows="4" required placeholder="Tuliskan detail kebutuhan voice over, syuting, pemotretan, acara MC/Moderator, atau produksi konten..."
+                              class="w-full px-3 py-2 rounded-md bg-gh-canvas border border-gh-border text-xs sm:text-sm text-gh-text placeholder:text-gh-muted/50 focus:outline-none focus:border-gh-blue transition-colors"></textarea>
+                </div>
+
+                <div class="pt-2 border-t border-gh-borderMuted flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="copy-inquiry-btn"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-gh-canvas hover:bg-gh-borderMuted border border-gh-border text-xs font-mono text-gh-muted hover:text-gh-text transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin Brief</span>
+                        </button>
+                        <span class="font-mono text-[11px] text-gh-muted hidden sm:inline">To: brianxobie@gmail.com</span>
+                    </div>
+
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-[#238636] hover:bg-[#2EA043] text-white text-xs sm:text-sm font-medium transition-colors">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Submit Inquiry via Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const AVATAR_STORAGE_KEY = 'brianobie_custom_avatar_dataurl_v1';
+
+        // 5 Pinned Portfolio Archives with Custom Dark Studio Vector Thumbnails & Exact Google Drive Links
+        const archivesData = [
+            {
+                id: 'voice-over',
+                title: 'Dubber (voice actor) & Voice Over',
+                description: 'Karakter suara, iklan komersial, dubbing, narasi, & voice acting.',
+                tag: 'Voice Over / Dubber',
+                driveUrl: 'https://drive.google.com/drive/folders/1ULj57wsLszCkem6uE8nPq1n799M8XeAm',
+                thumbnailSvg: `
+                    <svg viewBox="0 0 640 380" class="w-full h-full object-cover thumb-visual" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="voBoothWarm" cx="56%" cy="46%" r="65%">
+                                <stop offset="0%" stop-color="#D29922" stop-opacity="0.28"/>
+                                <stop offset="48%" stop-color="#1E293B" stop-opacity="0.92"/>
+                                <stop offset="100%" stop-color="#090D14" stop-opacity="1"/>
+                            </radialGradient>
+                            <linearGradient id="silverMic" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#94A3B8"/>
+                                <stop offset="35%" stop-color="#E2E8F0"/>
+                                <stop offset="70%" stop-color="#64748B"/>
+                                <stop offset="100%" stop-color="#334155"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="640" height="380" fill="url(#voBoothWarm)"/>
+                        <rect x="36" y="42" width="215" height="175" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                        <rect x="52" y="58" width="183" height="143" rx="3" fill="#1E293B" opacity="0.7"/>
+                        <g fill="#38BDF8" opacity="0.75">
+                            <rect class="wave-bar" x="78" y="118" width="5" height="32" rx="2"/>
+                            <rect class="wave-bar" x="92" y="102" width="5" height="64" rx="2"/>
+                            <rect class="wave-bar" x="106" y="124" width="5" height="20" rx="2"/>
+                            <rect class="wave-bar" x="120" y="96" width="5" height="76" rx="2"/>
+                            <rect class="wave-bar" x="134" y="112" width="5" height="44" rx="2"/>
+                        </g>
+                        <line x1="640" y1="145" x2="435" y2="225" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+                        <line x1="640" y1="125" x2="442" y2="205" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="365" y="92" width="66" height="144" rx="33" fill="url(#silverMic)" stroke="#CBD5E1" stroke-width="1.5"/>
+                        <g stroke="#334155" stroke-width="1.5" opacity="0.75">
+                            <line x1="373" y1="115" x2="423" y2="115"/>
+                            <line x1="370" y1="130" x2="426" y2="130"/>
+                            <line x1="370" y1="145" x2="426" y2="145"/>
+                            <line x1="370" y1="160" x2="426" y2="160"/>
+                            <line x1="373" y1="175" x2="423" y2="175"/>
+                        </g>
+                        <path d="M342 178 C342 228 366 258 398 258 C430 258 454 228 454 178" stroke="#94A3B8" stroke-width="3.5" fill="none"/>
+                        <rect x="386" y="256" width="24" height="44" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+                        <path d="M445 270 C410 315 320 305 288 232" stroke="#1E293B" stroke-width="7" fill="none"/>
+                        <circle cx="272" cy="172" r="66" fill="#090D14" fill-opacity="0.88" stroke="#475569" stroke-width="5"/>
+                        <circle cx="272" cy="172" r="59" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="2 3"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'actor',
+                title: 'Actor',
+                description: 'Film, iklan TVC, seni peran, teater, dan akting layar lebar.',
+                tag: 'Acting',
+                driveUrl: 'https://drive.google.com/drive/folders/1sKNe0tQxwvm03N989BzCJCe_KPhZdf_6',
+                thumbnailSvg: `
+                    <svg viewBox="0 0 640 380" class="w-full h-full object-cover thumb-visual" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="filmStageBg" cx="48%" cy="40%" r="68%">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                                <stop offset="50%" stop-color="#111827" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#06090F" stop-opacity="1"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="640" height="380" fill="url(#filmStageBg)"/>
+                        <polygon points="105,0 165,0 280,310 140,310" fill="#E2E8F0" fill-opacity="0.06"/>
+                        <polygon points="520,0 465,0 350,310 490,310" fill="#38BDF8" fill-opacity="0.08"/>
+                        <rect x="0" y="305" width="640" height="75" fill="#080C12"/>
+                        <line x1="0" y1="305" x2="640" y2="305" stroke="#1E293B" stroke-width="2"/>
+                        <line x1="395" y1="220" x2="335" y2="345" stroke="#334155" stroke-width="6"/>
+                        <line x1="415" y1="220" x2="415" y2="352" stroke="#475569" stroke-width="6"/>
+                        <line x1="435" y1="220" x2="495" y2="345" stroke="#334155" stroke-width="6"/>
+                        <rect x="355" y="128" width="122" height="84" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+                        <path d="M368 128 V106 H458 V128" stroke="#64748B" stroke-width="6" fill="none" stroke-linejoin="round"/>
+                        <rect x="276" y="136" width="79" height="68" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+                        <ellipse cx="276" cy="170" rx="14" ry="33" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+                        <ellipse cx="276" cy="170" rx="7" ry="18" fill="#38BDF8" fill-opacity="0.35"/>
+                        <g transform="translate(88, 176)">
+                            <rect x="0" y="28" width="152" height="104" rx="5" fill="#111827" stroke="#CBD5E1" stroke-width="2"/>
+                            <g transform="rotate(-16 0 28)">
+                                <rect x="0" y="4" width="152" height="20" rx="3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.8"/>
+                                <polygon points="18,4 34,4 24,24 8,24" fill="#F8FAFC"/>
+                                <polygon points="54,4 70,4 60,24 44,24" fill="#F8FAFC"/>
+                                <polygon points="90,4 106,4 96,24 80,24" fill="#F8FAFC"/>
+                                <polygon points="126,4 142,4 132,24 116,24" fill="#F8FAFC"/>
+                            </g>
+                            <line x1="16" y1="56" x2="136" y2="56" stroke="#334155" stroke-width="2"/>
+                            <line x1="16" y1="78" x2="136" y2="78" stroke="#334155" stroke-width="2"/>
+                            <line x1="65" y1="78" x2="65" y2="118" stroke="#334155" stroke-width="2"/>
+                            <text x="16" y="106" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">ROLL A • TAKE 03</text>
+                        </g>
+                    </svg>
+                `
+            },
+            {
+                id: 'model',
+                title: 'Model',
+                description: 'Komersial, fashion editorial, runway, & brand photoshoot.',
+                tag: 'Modeling',
+                driveUrl: 'https://drive.google.com/drive/folders/1H1unjXBB_N9QDxWMzTFRvu-DHfwe2LMn',
+                thumbnailSvg: `
+                    <svg viewBox="0 0 640 380" class="w-full h-full object-cover thumb-visual" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="cycPaper" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#CBD5E1"/>
+                                <stop offset="65%" stop-color="#F1F5F9"/>
+                                <stop offset="100%" stop-color="#94A3B8"/>
+                            </linearGradient>
+                            <radialGradient id="studioVignette" cx="50%" cy="48%" r="65%">
+                                <stop offset="0%" stop-color="#334155" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#090D14" stop-opacity="1"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="640" height="380" fill="#131922"/>
+                        <rect width="640" height="380" fill="url(#studioVignette)"/>
+                        <line x1="150" y1="36" x2="490" y2="36" stroke="#475569" stroke-width="5"/>
+                        <line x1="175" y1="36" x2="175" y2="320" stroke="#334155" stroke-width="4"/>
+                        <line x1="465" y1="36" x2="465" y2="320" stroke="#334155" stroke-width="4"/>
+                        <path d="M196 36 H444 V252 C444 282 465 304 495 322 H145 C175 304 196 282 196 252 Z" fill="url(#cycPaper)"/>
+                        <g>
+                            <polygon points="68,78 148,108 148,198 68,228" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+                            <polygon points="142,110 148,108 148,198 142,196" fill="#F8FAFC"/>
+                            <line x1="102" y1="216" x2="102" y2="342" stroke="#475569" stroke-width="4"/>
+                            <line x1="72" y1="342" x2="132" y2="342" stroke="#64748B" stroke-width="4"/>
+
+                            <polygon points="572,78 492,108 492,198 572,228" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+                            <polygon points="498,110 492,108 492,198 498,196" fill="#F8FAFC"/>
+                            <line x1="538" y1="216" x2="538" y2="342" stroke="#475569" stroke-width="4"/>
+                            <line x1="508" y1="342" x2="568" y2="342" stroke="#64748B" stroke-width="4"/>
+                        </g>
+                    </svg>
+                `
+            },
+            {
+                id: 'mc-moderator',
+                title: 'Trainer, MC, Moderator',
+                description: 'Master of Ceremonies, public speaking, moderating, & workshop trainer.',
+                tag: 'MC & Public Speaking',
+                driveUrl: 'https://drive.google.com/drive/folders/11JE8GTZM_1VbeJzpCGbMvu0nCWvsK50m',
+                thumbnailSvg: `
+                    <svg viewBox="0 0 640 380" class="w-full h-full object-cover thumb-visual" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ballroomWall" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1E293B"/>
+                                <stop offset="50%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                            <linearGradient id="woodPodium" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#78350F"/>
+                                <stop offset="50%" stop-color="#92400E"/>
+                                <stop offset="100%" stop-color="#451A03"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="640" height="380" fill="url(#ballroomWall)"/>
+                        <rect x="65" y="18" width="140" height="16" rx="4" fill="#FDE68A" fill-opacity="0.45"/>
+                        <rect x="250" y="18" width="140" height="16" rx="4" fill="#FDE68A" fill-opacity="0.45"/>
+                        <rect x="435" y="18" width="140" height="16" rx="4" fill="#FDE68A" fill-opacity="0.45"/>
+                        <rect x="260" y="92" width="190" height="112" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="2"/>
+                        <rect x="272" y="102" width="166" height="92" rx="2" fill="#1E3A8A" fill-opacity="0.55"/>
+                        <polygon points="0,245 360,245 310,335 0,335" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                        <g fill="#475569" opacity="0.8">
+                            <rect x="375" y="232" width="22" height="24" rx="3"/>
+                            <rect x="406" y="232" width="22" height="24" rx="3"/>
+                            <rect x="437" y="232" width="22" height="24" rx="3"/>
+                            <rect x="468" y="232" width="22" height="24" rx="3"/>
+                            <rect x="360" y="268" width="26" height="28" rx="3"/>
+                            <rect x="396" y="268" width="26" height="28" rx="3"/>
+                            <rect x="432" y="268" width="26" height="28" rx="3"/>
+                            <rect x="468" y="268" width="26" height="28" rx="3"/>
+                            <rect x="504" y="268" width="26" height="28" rx="3"/>
+                        </g>
+                        <polygon points="88,162 162,162 152,276 98,276" fill="url(#woodPodium)" stroke="#B45309" stroke-width="1.5"/>
+                        <rect x="78" y="152" width="94" height="11" rx="3" fill="#78350F" stroke="#D97706" stroke-width="1"/>
+                        <path d="M114 152 C114 128 124 118 136 112" stroke="#E2E8F0" stroke-width="2.5" fill="none"/>
+                        <circle cx="137" cy="111" r="3.5" fill="#F8FAFC"/>
+                    </svg>
+                `
+            },
+            {
+                id: 'content-creation',
+                title: 'Content creation',
+                description: 'UGC, video production, digital storytelling, & social media campaigns.',
+                tag: 'Content Creation',
+                driveUrl: 'https://drive.google.com/drive/folders/1ReRKNciLUqdn_4wFCHRpdxmLBgRHvxkL',
+                thumbnailSvg: `
+                    <svg viewBox="0 0 640 380" class="w-full h-full object-cover thumb-visual" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="creatorRoomBg" cx="52%" cy="42%" r="68%">
+                                <stop offset="0%" stop-color="#3FB950" stop-opacity="0.22"/>
+                                <stop offset="50%" stop-color="#111827" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#070B12" stop-opacity="1"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="640" height="380" fill="url(#creatorRoomBg)"/>
+                        <rect x="466" y="76" width="76" height="54" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+                        <line x1="504" y1="130" x2="504" y2="278" stroke="#475569" stroke-width="4"/>
+                        <rect x="176" y="82" width="256" height="156" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2.5"/>
+                        <rect x="186" y="92" width="236" height="136" rx="4" fill="#0B0F17"/>
+                        <rect x="292" y="238" width="24" height="38" fill="#334155"/>
+                        <rect x="262" y="274" width="84" height="6" rx="3" fill="#475569"/>
+                        <rect x="196" y="100" width="124" height="68" rx="3" fill="#161B22" stroke="#30363D"/>
+                        <polygon points="252,126 252,142 266,134" fill="#3FB950"/>
+                        <rect x="328" y="100" width="84" height="68" rx="3" fill="#161B22" stroke="#30363D"/>
+                        <circle cx="370" cy="134" r="20" fill="none" stroke="#39C5CF" stroke-width="2.5"/>
+                        <rect x="196" y="176" width="216" height="9" rx="2" fill="#3FB950" fill-opacity="0.85"/>
+                        <rect x="196" y="190" width="176" height="9" rx="2" fill="#58A6FF" fill-opacity="0.85"/>
+                        <rect x="196" y="204" width="198" height="9" rx="2" fill="#D29922" fill-opacity="0.85"/>
+                        <rect x="84" y="168" width="66" height="108" rx="6" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                        <circle cx="117" cy="200" r="11" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+                        <circle cx="117" cy="240" r="19" fill="#0F172A" stroke="#D29922" stroke-width="2"/>
+                        <rect x="454" y="168" width="66" height="108" rx="6" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                        <circle cx="487" cy="200" r="11" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+                        <circle cx="487" cy="240" r="19" fill="#0F172A" stroke="#D29922" stroke-width="2"/>
+                        <rect x="0" y="278" width="640" height="102" fill="#1C1917"/>
+                        <line x1="0" y1="278" x2="640" y2="278" stroke="#44403C" stroke-width="2.5"/>
+                    </svg>
+                `
+            }
+        ];
+
+        // Toast Feedback Helper
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-gh-subtle border border-gh-emerald/50 text-xs font-mono text-gh-text shadow-xl transition-all duration-300 opacity-0 translate-y-2';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gh-emerald"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Load & Persist Avatar Image via localStorage
+        function initAvatarPersistence() {
+            const avatarInput = document.getElementById('avatar-file-input');
+            const avatarImg = document.getElementById('profile-avatar-img');
+            const inlineSvg = document.getElementById('inline-portrait-svg');
+            const resetBtn = document.getElementById('reset-avatar-btn');
+
+            function applySavedAvatar(dataUrl) {
+                if (dataUrl) {
+                    avatarImg.src = dataUrl;
+                    avatarImg.classList.remove('hidden');
+                    inlineSvg.classList.add('hidden');
+                    resetBtn.classList.remove('hidden');
+                } else {
+                    avatarImg.src = '';
+                    avatarImg.classList.add('hidden');
+                    inlineSvg.classList.remove('hidden');
+                    resetBtn.classList.add('hidden');
+                }
+            }
+
+            try {
+                const saved = localStorage.getItem(AVATAR_STORAGE_KEY);
+                if (saved) applySavedAvatar(saved);
+            } catch (err) {
+                // Fallback gracefully if storage is restricted
+            }
+
+            avatarInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const rawDataUrl = ev.target.result;
+                    // Compress image slightly to ensure smooth localStorage persistence
+                    const tempImg = new Image();
+                    tempImg.onload = () => {
+                        const maxDim = 600;
+                        let w = tempImg.width;
+                        let h = tempImg.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(tempImg, 0, 0, w, h);
+                        const optimizedUrl = canvas.toDataURL('image/jpeg', 0.88);
+
+                        applySavedAvatar(optimizedUrl);
+                        try {
+                            localStorage.setItem(AVATAR_STORAGE_KEY, optimizedUrl);
+                            showToast('Foto profil tersimpan permanen di browser!');
+                        } catch (storageErr) {
+                            showToast('Foto profil berhasil dipasang.');
+                        }
+                    };
+                    tempImg.src = rawDataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem(AVATAR_STORAGE_KEY);
+                } catch (err) {}
+                applySavedAvatar(null);
+                showToast('Kembali ke avatar ilustrasi default.');
+            });
+        }
+
+        // Render 5-Column Pinned Portfolio Archive Cards
+        function renderArchives(filter = 'all') {
+            const grid = document.getElementById('archives-grid');
+            const resetBtn = document.getElementById('reset-filter-btn');
+
+            if (filter === 'all') {
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5';
+                resetBtn.classList.add('hidden');
+            } else {
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+                resetBtn.classList.remove('hidden');
+            }
+
+            const filtered = filter === 'all'
+                ? archivesData
+                : archivesData.filter(item => item.id === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="archive-card rounded-lg border border-gh-border bg-gh-subtle hover:border-gh-blue/60 transition-all duration-300 flex flex-col overflow-hidden">
+                    <!-- Studio Thumbnail Artwork -->
+                    <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer"
+                       class="block relative aspect-[16/10] w-full overflow-hidden bg-gh-inset border-b border-gh-border">
+                        ${item.thumbnailSvg}
+                    </a>
+
+                    <!-- Card Content -->
+                    <div class="p-3.5 flex-1 flex flex-col justify-between space-y-3.5">
+                        <div class="space-y-1.5">
+                            <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer"
+                               class="block text-[13.5px] font-semibold text-gh-text hover:text-gh-blue transition-colors leading-snug">
+                                ${item.title}
+                            </a>
+                            <p class="text-[11.5px] text-gh-muted leading-relaxed">
+                                ${item.description}
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-1">
+                            <div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gh-canvas border border-gh-border text-[10.5px] font-sans text-gh-muted">
+                                    ${item.tag}
+                                </span>
+                            </div>
+
+                            <div class="pt-2.5 border-t border-gh-borderMuted">
+                                <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 text-xs font-medium text-gh-emerald hover:text-gh-neon transition-colors">
+                                    <span>View Folder</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Render GitHub-Style 52-Week x 7-Day Contribution Heatmap
+        function renderHeatmap(year = '2026') {
+            const container = document.getElementById('heatmap-cells');
+            const tooltip = document.getElementById('heatmap-tooltip');
+            const countDisplay = document.getElementById('contrib-count');
+
+            const yearTotals = {
+                '2026': '1,842',
+                '2025': '1,615'
+            };
+            countDisplay.textContent = yearTotals[year] || '1,842';
+
+            const colorLevels = [
+                'bg-[#161B22] border border-gh-borderMuted',
+                'bg-[#0E4429]',
+                'bg-[#006D32]',
+                'bg-[#26A641]',
+                'bg-[#39D353]'
+            ];
+
+            const milestones = [
+                'Dubbing & Commercial Voice Over',
+                'TVC & Film Acting Production',
+                'Editorial & Brand Photoshoot',
+                'Corporate Event MC & Moderation',
+                'Reels & Digital Storytelling Campaign'
+            ];
+
+            const yearOffset = parseInt(year, 10) * 19;
+            let html = '';
+
+            for (let week = 0; week < 52; week++) {
+                for (let day = 0; day < 7; day++) {
+                    const baseBias = week > 16 ? 2 : 0;
+                    const hash = (week * 11 + day * 7 + yearOffset) % 15;
+                    let level = 0;
+                    if (hash + baseBias > 12) level = 4;
+                    else if (hash + baseBias > 9) level = 3;
+                    else if (hash + baseBias > 6) level = 2;
+                    else if (hash + baseBias > 3) level = 1;
+
+                    const deliveries = level === 0 ? 0 : level * 2 + (day % 2);
+                    const activity = milestones[(week + day + parseInt(year, 10)) % milestones.length];
+                    const infoText = deliveries === 0
+                        ? `${year} • Week ${week + 1}, Day ${day + 1}: Script prep & studio rehearsal`
+                        : `${deliveries} creative outputs — ${activity} (${year}, Week ${week + 1})`;
+
+                    html += `<div class="w-2.5 h-2.5 rounded-[2px] ${colorLevels[level]} hover:ring-1 hover:ring-gh-text cursor-pointer transition-transform hover:scale-125" data-tooltip="${infoText}"></div>`;
+                }
+            }
+
+            container.innerHTML = html;
+
+            container.querySelectorAll('div[data-tooltip]').forEach(cell => {
+                cell.addEventListener('mouseenter', () => {
+                    tooltip.textContent = cell.dataset.tooltip;
+                    tooltip.classList.add('text-gh-emerald');
+                });
+                cell.addEventListener('mouseleave', () => {
+                    tooltip.textContent = 'Arahkan kursor ke kotak aktivitas untuk melihat riwayat produksi.';
+                    tooltip.classList.remove('text-gh-emerald');
+                });
+            });
+        }
+
+        // Open / Close GitHub Issue-Style Inquiry Modal
+        function openInquiryModal(defaultCategory = null) {
+            const modal = document.getElementById('inquiry-modal');
+            if (defaultCategory) {
+                const select = document.getElementById('inq-category');
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === defaultCategory) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeInquiryModal() {
+            const modal = document.getElementById('inquiry-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Clipboard Copy Helper
+        function copyToClipboard(text, feedbackMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(feedbackMsg);
+            } catch (e) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Sync Top Navigation Tab Highlight & Archive Filter
+        function setActiveTab(filterId) {
+            renderArchives(filterId);
+
+            document.querySelectorAll('.nav-tab-btn').forEach(tab => {
+                const isMatch = tab.dataset.navFilter === filterId;
+                tab.classList.toggle('border-[#F78166]', isMatch);
+                tab.classList.toggle('text-gh-text', isMatch);
+                tab.classList.toggle('font-medium', isMatch);
+
+                tab.classList.toggle('border-transparent', !isMatch);
+                tab.classList.toggle('text-gh-muted', !isMatch);
+            });
+
+            if (filterId !== 'all') {
+                document.getElementById('archives').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initAvatarPersistence();
+            renderArchives('all');
+            renderHeatmap('2026');
+
+            // Top Navigation Filter Tabs
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => setActiveTab(btn.dataset.navFilter));
+            });
+
+            // Reset Filter Button
+            document.getElementById('reset-filter-btn').addEventListener('click', () => {
+                setActiveTab('all');
+            });
+
+            // Contact Tab & CTA Buttons -> Open GitHub Issue Modal
+            document.getElementById('nav-contact-btn').addEventListener('click', () => openInquiryModal());
+            document.getElementById('header-book-btn').addEventListener('click', () => openInquiryModal());
+            document.getElementById('open-quote-cta-btn').addEventListener('click', () => openInquiryModal());
+            document.getElementById('close-inquiry-modal-btn').addEventListener('click', closeInquiryModal);
+            document.getElementById('inquiry-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'inquiry-modal') closeInquiryModal();
+            });
+
+            // Heatmap Year Buttons
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.year-btn').forEach(b => {
+                        b.classList.remove('bg-[#1F6FEB]', 'text-white', 'font-medium');
+                        b.classList.add('bg-gh-canvas', 'text-gh-muted', 'border', 'border-gh-border');
+                    });
+                    btn.classList.remove('bg-gh-canvas', 'text-gh-muted', 'border', 'border-gh-border');
+                    btn.classList.add('bg-[#1F6FEB]', 'text-white', 'font-medium');
+                    renderHeatmap(btn.dataset.year);
+                });
+            });
+
+            // Copy Email from Sidebar Social Row
+            document.getElementById('copy-email-sidebar').addEventListener('click', () => {
+                copyToClipboard('brianxobie@gmail.com', 'Email brianxobie@gmail.com berhasil disalin.');
+            });
+
+            // Copy Formatted Inquiry Brief
+            document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+                const cat = document.getElementById('inq-category').value;
+                const client = document.getElementById('inq-client').value.trim() || '[Nama Client/Brand]';
+                const date = document.getElementById('inq-date').value || 'Fleksibel';
+                const contact = document.getElementById('inq-contact').value.trim() || '[Kontak Client]';
+                const brief = document.getElementById('inq-brief').value.trim() || '[Detail Brief Proyek]';
+                const summary = `PROJECT INQUIRY — I Putu Brian Obie Putra, S.Psi (@brianobie)\nKategori: ${cat}\nClient/Brand: ${client}\nTanggal: ${date}\nKontak: ${contact}\nBrief:\n${brief}`;
+                copyToClipboard(summary, 'Format inquiry proyek berhasil disalin.');
+            });
+
+            // Submit Inquiry via Email to brianxobie@gmail.com
+            document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cat = document.getElementById('inq-category').value;
+                const client = document.getElementById('inq-client').value.trim();
+                const date = document.getElementById('inq-date').value || 'Fleksibel';
+                const contact = document.getElementById('inq-contact').value.trim();
+                const brief = document.getElementById('inq-brief').value.trim();
+
+                const subject = encodeURIComponent(`[Collaboration Inquiry] ${cat} — ${client}`);
+                const body = encodeURIComponent(
+                    `Halo I Putu Brian Obie Putra, S.Psi,\n\n` +
+                    `Kami tertarik untuk berkolaborasi dengan detail proyek berikut:\n\n` +
+                    `• Kategori Talenta     : ${cat}\n` +
+                    `• Client / Brand       : ${client}\n` +
+                    `• Tanggal Pelaksanaan  : ${date}\n` +
+                    `• Kontak Balik         : ${contact}\n` +
+                    `• Brief Proyek         :\n${brief}\n\n` +
+                    `Mohon informasi ketersediaan jadwal & rate card. Terima kasih.`
+                );
+
+                closeInquiryModal();
+                showToast('Membuka email menuju brianxobie@gmail.com...');
+                window.location.href = `mailto:brianxobie@gmail.com?subject=${subject}&body=${body}`;
+            });
+        });
+    </script>
+</body>
+</html>
